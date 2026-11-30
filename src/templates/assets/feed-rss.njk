@@ -20,7 +20,10 @@ eleventyImport:
     <item>
       {%- set status = adr.data.status -%}
       {%- set title = adr.data.title -%}
-      {%- set itemTitle = title if status == 'accepted' else '[' ~ status ~ '] ' ~ title -%}
+      {%- set itemTitle = title -%}
+      {%- if status and status|lower != 'accepted' %}
+        {%- set itemTitle = '[' ~ status ~ '] ' ~ title -%}
+      {%- endif %}
       <title>{{ itemTitle }}</title>
       <link>{{ absolutePostUrl }}</link>
       <description>{{ adr.data.context }}</description>

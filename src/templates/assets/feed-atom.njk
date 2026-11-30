@@ -20,7 +20,10 @@ eleventyImport:
   {%- set absolutePostUrl = adr.url | htmlBaseUrl(site.url) %}
   {%- set status = adr.data.status -%}
   {%- set title = adr.data.title -%}
-  {%- set itemTitle = title if status == 'accepted' else '[' ~ status ~ '] ' ~ title -%}
+  {%- set itemTitle = title -%}
+  {%- if status and status|lower != 'accepted' %}
+    {%- set itemTitle = '[' ~ status ~ '] ' ~ title -%}
+  {%- endif %}
   <entry>
     <title>{{ itemTitle }}</title>
     <link href="{{ absolutePostUrl }}" />

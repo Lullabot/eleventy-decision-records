@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { parse } from 'node-html-parser';
 import { XMLParser } from 'fast-xml-parser';
-import { build, byUrl, scratchDir } from './helpers.js';
+import { build, byUrl, inputWith, scratchDir } from './helpers.js';
 
 // FEEDVALIDATOR is the src/ directory of a w3c/feedvalidator checkout, whose
 // requirements python3 can import. CI sets it; see docs/development.md.
@@ -109,6 +109,35 @@ test('feeds label records that are not accepted', async () => {
   assert.deepEqual(labelled(atom.entry.map((entry) => entry.title)), expected);
   assert.deepEqual(
     labelled(rss.channel.item.map((item) => item.title)),
+    expected,
+  );
+});
+
+test('feeds leave titles alone without a status or when accepted', async () => {
+  const adr = (status) =>
+    `---\ndate: 2026-10-01\ntitle: Record ${status ?? 'without status'}\n${status ? `status: ${status}\n` : ''}---\nBody`;
+  const input = inputWith({
+    'adrs/20261001-no-status.md': adr(),
+    'adrs/20261001-capitalized.md': adr('Accepted'),
+  });
+  const pages = await build({
+    input,
+    plugin: {
+      dirs: { decisions: 'adrs' },
+      feeds: [{ type: 'rss', path: '/rss.xml' }],
+    },
+  });
+  const titles = (url, list) =>
+    list(feedParser.parse(byUrl(pages, url)[0].content))
+      .map((entry) => entry.title)
+      .filter((title) => title.includes('Record'));
+  const expected = ['Record without status', 'Record Accepted'].toSorted();
+  assert.deepEqual(
+    titles('/feed.xml', (xml) => xml.feed.entry).toSorted(),
+    expected,
+  );
+  assert.deepEqual(
+    titles('/rss.xml', (xml) => xml.rss.channel.item).toSorted(),
     expected,
   );
 });

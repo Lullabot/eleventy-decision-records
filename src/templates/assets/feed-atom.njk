@@ -35,7 +35,7 @@ eleventyImport:
     {%- for topic in adr.data.topics %}
     <category term="{{ topic }}" scheme="{{ '/topics/' | htmlBaseUrl(site.url) }}" />
     {%- endfor %}
-    {%- if adr.data.practiceArea %}
+    {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}
     <category term="{{ adr.data.practiceArea }}" scheme="{{ '/practice-areas/' | htmlBaseUrl(site.url) }}" />
     {%- endif %}
     <content type="html">{{ adr.content | renderTransforms(adr.data.page, site.url) }}</content>

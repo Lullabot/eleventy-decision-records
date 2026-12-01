@@ -58,7 +58,7 @@ eleventyConfig.addPlugin(decisionRecords, {
 
 Since arrays concatenate, this publishes both feeds. To replace the Atom feed instead, use `'override:feeds'`; an empty list turns feeds off. Each type (`atom` or `rss`) can be listed once, and each feed needs a `path` starting with `/`. Both feeds list the newest records first. Every page's `<head>` gets a `<link rel="alternate">` for each feed, so browsers and feed readers can find them.
 
-Each entry lists the record's `context` as its summary, one category per topic, and its practice area as a category. A record whose status isn't `accepted` has it prefixed to the title, as in `[deprecated] Title`. RSS labels the categories `topic` and `practiceArea` with the `domain` attribute. Atom's `scheme` must be a URL, so topics use the site's `/topics/` URL and practice areas use `/practice-areas/`. The Atom feed also includes each record's full content. Both feeds carry the same copyright notice as the footer, built from `site.legalName` and `site.license`. To change a feed's markup, add your own `feed-atom.njk` or `feed-rss.njk` to the input directory, with a `permalink`.
+Each entry lists the record's `context` as its summary, one category per topic, and its practice area as a category when that area is configured. A record whose status isn't `accepted` has it prefixed to the title, as in `[deprecated] Title`. RSS labels the categories `topic` and `practiceArea` with the `domain` attribute. Atom's `scheme` must be a URL, so topics use the site's `/topics/` URL and practice areas use `/practice-areas/`. The Atom feed also includes each record's full content. Both feeds carry the same copyright notice as the footer, built from `site.legalName` and `site.license`. To change a feed's markup, add your own `feed-atom.njk` or `feed-rss.njk` to the input directory, with a `permalink`.
 
 ## Navigation
 
@@ -95,6 +95,8 @@ eleventyConfig.addPlugin(decisionRecords, {
 The `practiceArea` frontmatter field in each ADR must match one of these names exactly. The example uses `override:` because arrays otherwise concatenate — without it you would end up with these _plus_ the four defaults.
 
 A practice area with no decisions yet is left out of the homepage and the navigation, and gets no page of its own. It shows up on the next build after its first decision is added, so a project can configure every area it plans to use up front.
+
+A record whose `practiceArea` isn't configured still builds, but that area is left off its page, the listings, and the feeds, since there is no practice area page to link to. Set `'override:practiceAreas': []` to turn practice areas off for the whole site.
 
 ## Where Records Live
 

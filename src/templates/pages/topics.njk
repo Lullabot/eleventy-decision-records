@@ -5,6 +5,8 @@ permalink: /topics/
 eleventyExcludeFromCollections: true
 ---
 
+{%- set showAreas = collections.practiceAreas | length %}
+
 <h1>{{ title }}</h1>
 <p class="page-description">{{ description }}</p>
 
@@ -13,7 +15,9 @@ eleventyExcludeFromCollections: true
     <tr>
       <th>Topic</th>
       <th>Decisions</th>
-      <th>Practice Areas</th>
+      {%- if showAreas %}
+        <th>Practice Areas</th>
+      {%- endif %}
     </tr>
   </thead>
   <tbody>
@@ -21,7 +25,7 @@ eleventyExcludeFromCollections: true
       {%- set adrs = collections.adrs | withTopic(topic.label) %}
       {%- set areas = [] %}
       {%- for adr in adrs %}
-        {%- if adr.data.practiceArea and adr.data.practiceArea not in areas %}
+        {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) and adr.data.practiceArea not in areas %}
           {%- set areas = (areas.push(adr.data.practiceArea), areas) %}
         {%- endif %}
       {%- endfor %}
@@ -30,15 +34,17 @@ eleventyExcludeFromCollections: true
           <a href="/topics/{{ topic.label | slugify }}/">{{ topic.label }}</a>
         </td>
         <td>{{ topic.count }}</td>
-        <td>
-          <div class="tags">
-            {%- for area in areas %}
-              <a class="tag" href="/practice-areas/{{ area | slugify }}/"
-                >{{ area }}</a
-              >
-            {%- endfor %}
-          </div>
-        </td>
+        {%- if showAreas %}
+          <td>
+            <div class="tags">
+              {%- for area in areas %}
+                <a class="tag" href="/practice-areas/{{ area | slugify }}/"
+                  >{{ area }}</a
+                >
+              {%- endfor %}
+            </div>
+          </td>
+        {%- endif %}
       </tr>
     {%- endfor %}
   </tbody>

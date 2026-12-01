@@ -45,7 +45,7 @@ eleventyComputed:
         <p class="adr-context">{{ adr.data.context }}</p>
       {%- endif %}
       <div class="adr-meta">
-        {%- if adr.data.practiceArea %}
+        {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}
           <span class="tag">{{ adr.data.practiceArea }}</span>
         {%- endif %}
         {%- for t in adr.data.topics %}

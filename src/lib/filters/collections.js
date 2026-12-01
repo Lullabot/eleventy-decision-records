@@ -37,6 +37,17 @@ export function withPracticeArea(collection, practiceArea) {
 }
 
 /**
+ * True when a practice area with the given name is configured, which is
+ * what gives it a page to link to.
+ *
+ * @example
+ * {% if practiceAreas | hasPracticeArea("Engineering") %}
+ */
+export function hasPracticeArea(practiceAreas, name) {
+  return practiceAreas.some((area) => area.name === name);
+}
+
+/**
  * Returns a new object with the given key set to the given value.
  * Useful for accumulating counts in Nunjucks loops.
  *

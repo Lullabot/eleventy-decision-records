@@ -140,6 +140,48 @@ test('bare URLs are linked, filenames are not', async () => {
   );
 });
 
+test('pages carry canonical and link preview metadata', async () => {
+  const head = (pages, url) =>
+    parse(byUrl(pages, url)[0].content).querySelector('head');
+  const meta = (doc, key) =>
+    doc
+      .querySelector(`meta[name="${key}"], meta[property="${key}"]`)
+      ?.getAttribute('content');
+  const base = 'https://decisions.example.com';
+  const context =
+    'Exercises the prose styles real decision records rely on, from h1 to h6 and each inline element Markdown or raw HTML can produce.';
+
+  const withImage = await build({
+    plugin: {
+      dirs: { decisions: 'adrs' },
+      site: { url: `${base}/`, image: '/images/share.png' },
+    },
+  });
+  const adr = head(withImage, '/adrs/20230801-typography-specimen/');
+  const adrUrl = `${base}/adrs/20230801-typography-specimen/`;
+  assert.equal(
+    adr.querySelector('link[rel="canonical"]').getAttribute('href'),
+    adrUrl,
+  );
+  assert.equal(meta(adr, 'description'), context);
+  assert.equal(meta(adr, 'og:description'), context);
+  assert.equal(meta(adr, 'og:url'), adrUrl);
+  assert.equal(meta(adr, 'og:type'), 'article');
+  assert.equal(meta(adr, 'og:image'), `${base}/images/share.png`);
+  assert.equal(meta(adr, 'twitter:card'), 'summary_large_image');
+
+  const listing = head(withImage, '/adrs/');
+  assert.equal(meta(listing, 'og:type'), 'website');
+  assert.equal(
+    meta(listing, 'description'),
+    'A complete list of architectural decision records',
+  );
+
+  const withoutImage = head(await build(), '/');
+  assert.equal(meta(withoutImage, 'og:image'), undefined);
+  assert.equal(meta(withoutImage, 'twitter:card'), 'summary');
+});
+
 test('site icon links to the organization homepage', async () => {
   const logo = (pages) =>
     parse(byUrl(pages, '/')[0].content)

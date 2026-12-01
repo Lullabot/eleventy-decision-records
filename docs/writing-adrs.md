@@ -22,6 +22,6 @@ To create a new ADR:
 
 Every field above is required. `date` in particular is read by the listing pages and the search index, and a record without one will fail the build.
 
-A decision's page shows its `context` under the title and its `status` in the details list. `context` is read as inline markdown, so links, code and emphasis work there, on the listing pages and in the feeds. In the body, a bare URL that starts with `http://` or `https://` becomes a link. A `practiceArea` that isn't configured is left off the site: the record still builds, without a practice area link, tag, or feed category.
+A decision's page shows its `context` under the title and its `status` in the details list. `context` is read as inline markdown, so links, code and emphasis work there, on the listing pages and in the feeds. It is also the page's meta description and link preview text, with the markup removed. In the body, a bare URL that starts with `http://` or `https://` becomes a link. A `practiceArea` that isn't configured is left off the site: the record still builds, without a practice area link, tag, or feed category.
 
 The filename date is a convention that keeps records sorted on disk; the `date` frontmatter field is what the site actually orders and displays by.

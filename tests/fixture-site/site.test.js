@@ -24,6 +24,122 @@ test('practice areas without decisions are hidden', async () => {
   assert.match(byUrl(used, '/')[0].content, link);
 });
 
+test('practice areas that are not configured are left out', async () => {
+  const pages = await build({
+    plugin: {
+      dirs: { decisions: 'adrs' },
+      'override:practiceAreas': [{ name: 'Design', icon: 'palette' }],
+      feeds: [{ type: 'rss', path: '/rss.xml' }],
+    },
+  });
+  const urls = new Set(pages.map((page) => page.url));
+  const linked = new Set(
+    pages.flatMap((page) =>
+      [...page.content.matchAll(/href="(\/practice-areas\/[^"]*)"/g)].map(
+        (match) => match[1],
+      ),
+    ),
+  );
+  assert.deepEqual([...linked], ['/practice-areas/design/']);
+  assert.ok(urls.has('/practice-areas/design/'));
+
+  const meta = (url) =>
+    parse(byUrl(pages, url)[0].content)
+      .querySelectorAll('.adr-detail-meta dt')
+      .map((dt) => dt.text);
+  assert.ok(
+    meta('/adrs/20230801-typography-specimen/').includes('Practice Area'),
+  );
+  assert.ok(
+    !meta('/adrs/20241126-faucibus-scelerisque-eleifend/').includes(
+      'Practice Area',
+    ),
+  );
+
+  const tags = parse(byUrl(pages, '/adrs/')[0].content)
+    .querySelectorAll('.adr-meta .tag')
+    .map((tag) => tag.text);
+  assert.ok(tags.includes('Design'));
+  assert.ok(!tags.includes('Strategy'));
+
+  for (const url of ['/feed.xml', '/rss.xml']) {
+    const { content } = byUrl(pages, url)[0];
+    assert.match(content, /Design/, url);
+    assert.doesNotMatch(content, /Strategy|Engineering/, url);
+  }
+});
+
+test('topics index drops its practice area column without any', async () => {
+  const headings = (pages) =>
+    parse(byUrl(pages, '/topics/')[0].content)
+      .querySelectorAll('.index-table th')
+      .map((th) => th.text.trim());
+  assert.deepEqual(headings(await build()), [
+    'Topic',
+    'Decisions',
+    'Practice Areas',
+  ]);
+  const plugin = { dirs: { decisions: 'adrs' }, 'override:practiceAreas': [] };
+  const pages = await build({ plugin });
+  assert.deepEqual(headings(pages), ['Topic', 'Decisions']);
+  for (const page of pages) {
+    assert.doesNotMatch(page.content, /practice-areas\//, page.url);
+  }
+});
+
+test('decision pages show their status and context', async () => {
+  const pages = await build();
+  const adr = (url) => parse(byUrl(pages, url)[0].content);
+  const status = (doc) =>
+    doc.querySelector('.adr-detail-meta .adr-status').text.trim();
+
+  const deprecated = adr('/adrs/20241126-faucibus-scelerisque-eleifend/');
+  assert.equal(status(deprecated), 'deprecated');
+  assert.ok(deprecated.querySelector('.adr-status--deprecated'));
+  assert.equal(
+    deprecated.querySelector('h1 + .page-description').text,
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+  );
+
+  const accepted = adr('/adrs/20230801-typography-specimen/');
+  assert.equal(status(accepted), 'accepted');
+  assert.ok(accepted.querySelector('.adr-status--accepted'));
+});
+
+test('context renders inline markdown', async () => {
+  const pages = await build();
+  const link = 'a[href="https://commonmark.org/"]';
+  const adr = parse(
+    byUrl(pages, '/adrs/20230801-typography-specimen/')[0].content,
+  );
+  const description = adr.querySelector('.page-description');
+  assert.equal(description.querySelector('code').text, 'h1');
+  assert.equal(description.querySelector(link).text, 'Markdown');
+
+  for (const url of [
+    '/adrs/',
+    '/topics/lorem/',
+    '/contributors/magna-aliqua/',
+  ]) {
+    const listing = parse(byUrl(pages, url)[0].content);
+    assert.ok(listing.querySelector(`.adr-context ${link}`), url);
+  }
+});
+
+test('bare URLs are linked, filenames are not', async () => {
+  const pages = await build();
+  const adr = parse(
+    byUrl(pages, '/adrs/20230801-typography-specimen/')[0].content,
+  );
+  const paragraph = adr
+    .querySelectorAll('.adr-content p')
+    .find((p) => p.text.includes('README.md'));
+  assert.deepEqual(
+    paragraph.querySelectorAll('a').map((a) => a.getAttribute('href')),
+    ['https://www.lullabot.com/'],
+  );
+});
+
 test('site icon links to the organization homepage', async () => {
   const logo = (pages) =>
     parse(byUrl(pages, '/')[0].content)

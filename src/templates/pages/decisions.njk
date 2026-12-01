@@ -30,10 +30,12 @@ eleventyExcludeFromCollections: true
       </div>
       <a class="adr-title" href="{{ adr.url }}">{{ adr.data.title }}</a>
       {%- if adr.data.context %}
-        <p class="adr-context">{{ adr.data.context }}</p>
+        <p class="adr-context">
+          {{ adr.data.context | inlineMarkdown | safe }}
+        </p>
       {%- endif %}
       <div class="adr-meta">
-        {%- if adr.data.practiceArea %}
+        {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}
           <span class="tag">{{ adr.data.practiceArea }}</span>
         {%- endif %}
         {%- for topic in adr.data.topics %}

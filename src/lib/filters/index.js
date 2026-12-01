@@ -3,6 +3,7 @@ import {
   byContributor,
   withTopic,
   withPracticeArea,
+  hasPracticeArea,
   setKey,
   topTopics,
 } from './collections.js';
@@ -19,6 +20,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('byContributor', byContributor);
   eleventyConfig.addFilter('withTopic', withTopic);
   eleventyConfig.addFilter('withPracticeArea', withPracticeArea);
+  eleventyConfig.addFilter('hasPracticeArea', hasPracticeArea);
   eleventyConfig.addFilter('setKey', setKey);
   eleventyConfig.addFilter('topTopics', topTopics);
   eleventyConfig.addFilter('spaceless', spaceless);

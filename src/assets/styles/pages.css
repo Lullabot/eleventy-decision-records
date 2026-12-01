@@ -105,6 +105,33 @@
 }
 
 /* ==========================================================================
+   ADR Status
+   ========================================================================== */
+
+.adr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.adr-status svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adr-status--accepted {
+  color: var(--sky-999);
+}
+
+.adr-status--deprecated {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
    ADR Detail Page — Metadata
    ========================================================================== */
 
@@ -127,6 +154,10 @@
 
   dd {
     color: var(--color-text-secondary);
+  }
+
+  .adr-status {
+    vertical-align: middle;
   }
 
   .adr-detail-topics {
@@ -243,29 +274,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
-  }
-
-  .adr-status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    text-transform: uppercase;
-    letter-spacing: var(--letter-spacing-wide);
-  }
-
-  .adr-status svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .adr-status--accepted {
-    color: var(--sky-999);
-  }
-
-  .adr-status--deprecated {
-    color: var(--color-text-muted);
   }
 
   time {

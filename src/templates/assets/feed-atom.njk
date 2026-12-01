@@ -30,12 +30,12 @@ eleventyImport:
     <updated>{{ adr.date | dateToRfc3339 }}</updated>
     <id>{{ absolutePostUrl }}</id>
     {%- if adr.data.context %}
-    <summary>{{ adr.data.context }}</summary>
+    <summary type="html">{{ adr.data.context | inlineMarkdown | renderTransforms(adr.data.page, site.url) }}</summary>
     {%- endif %}
     {%- for topic in adr.data.topics %}
     <category term="{{ topic }}" scheme="{{ '/topics/' | htmlBaseUrl(site.url) }}" />
     {%- endfor %}
-    {%- if adr.data.practiceArea %}
+    {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}
     <category term="{{ adr.data.practiceArea }}" scheme="{{ '/practice-areas/' | htmlBaseUrl(site.url) }}" />
     {%- endif %}
     <content type="html">{{ adr.content | renderTransforms(adr.data.page, site.url) }}</content>

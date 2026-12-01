@@ -26,11 +26,11 @@ eleventyImport:
       {%- endif %}
       <title>{{ itemTitle }}</title>
       <link>{{ absolutePostUrl }}</link>
-      <description>{{ adr.data.context }}</description>
+      <description>{{ adr.data.context | inlineMarkdown | renderTransforms(adr.data.page, site.url) }}</description>
       {%- for topic in adr.data.topics %}
       <category domain="topic">{{ topic }}</category>
       {%- endfor %}
-      {%- if adr.data.practiceArea %}
+      {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}
       <category domain="practiceArea">{{ adr.data.practiceArea }}</category>
       {%- endif %}
       <pubDate>{{ adr.date | dateToRfc822 }}</pubDate>

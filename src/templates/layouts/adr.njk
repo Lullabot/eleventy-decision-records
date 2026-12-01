@@ -4,13 +4,27 @@ layout: page.njk
 
 <h1>{{ title }}</h1>
 
+{%- if context %}
+  <p class="page-description">{{ context | inlineMarkdown | safe }}</p>
+{%- endif %}
+
 <dl class="adr-detail-meta">
+  {%- if status %}
+    <dt>Status</dt>
+    <dd>
+      <span class="adr-status adr-status--{{ status }}">
+        {% if status == "accepted" %}{% icon "verified" %}{% else %}{% icon "cancel" %}{% endif %}
+        {{ status }}
+      </span>
+    </dd>
+  {%- endif %}
+
   <dt>Date</dt>
   <dd>
     <time datetime="{{ date | isoDate }}">{{ date | datetimeFormat }}</time>
   </dd>
 
-  {%- if practiceArea %}
+  {%- if practiceAreas | hasPracticeArea(practiceArea) %}
     <dt>Practice Area</dt>
     <dd>
       <a href="/practice-areas/{{ practiceArea | slugify }}/"

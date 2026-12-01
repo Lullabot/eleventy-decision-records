@@ -3,8 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ title or site.title }} — {{ site.organization }}</title>
-    <meta name="description" content="{{ description or site.description }}" />
+    {%- set pageTitle = title or site.title %}
+    {%- set pageDescription = description or (context | plainText) or site.description %}
+    {%- set canonicalUrl = page.url | htmlBaseUrl(site.url) %}
+    <title>{{ pageTitle }} — {{ site.organization }}</title>
+    <meta name="description" content="{{ pageDescription }}" />
+    <link rel="canonical" href="{{ canonicalUrl }}" />
+    <meta
+      property="og:type"
+      content="{{ 'article' if layout == 'adr.njk' else 'website' }}"
+    />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:title" content="{{ pageTitle }}" />
+    <meta property="og:description" content="{{ pageDescription }}" />
+    <meta property="og:url" content="{{ canonicalUrl }}" />
+    {%- if site.image %}
+      <meta
+        property="og:image"
+        content="{{ site.image | htmlBaseUrl(site.url) }}"
+      />
+    {%- endif %}
+    <meta
+      name="twitter:card"
+      content="{{ 'summary_large_image' if site.image else 'summary' }}"
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {%- for feed in feeds %}
       <link

@@ -43,7 +43,9 @@ eleventyComputed:
       </div>
       <a class="adr-title" href="{{ adr.url }}">{{ adr.data.title }}</a>
       {%- if adr.data.context %}
-        <p class="adr-context">{{ adr.data.context }}</p>
+        <p class="adr-context">
+          {{ adr.data.context | inlineMarkdown | safe }}
+        </p>
       {%- endif %}
       <div class="adr-meta">
         {%- if practiceAreas | hasPracticeArea(adr.data.practiceArea) %}

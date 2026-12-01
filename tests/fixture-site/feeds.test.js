@@ -149,13 +149,13 @@ test("feeds carry a record's frontmatter", async () => {
   const title =
     'Typography specimen covering every heading level and inline element';
   const context =
-    'Exercises the prose styles real decision records rely on, from h1 to h6 and each inline element Markdown or raw HTML can produce.';
+    'Exercises the prose styles real decision records rely on, from <code>h1</code> to <code>h6</code> and each inline element <a href="https://commonmark.org/">Markdown</a> or raw HTML can produce.';
 
   const entry = atom.entry.find((e) => e.id === url);
   assert.equal(entry.title, title);
   assert.deepEqual(entry.link, { href: url });
   assert.equal(entry.updated, '2023-08-01T00:00:00Z');
-  assert.equal(entry.summary, context);
+  assert.deepEqual(entry.summary, { '#text': context, type: 'html' });
   assert.deepEqual(entry.category, [
     { term: 'lorem', scheme: `${SITE}/topics/` },
     { term: 'dolor', scheme: `${SITE}/topics/` },

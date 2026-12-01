@@ -10,7 +10,7 @@ contributors:
   - Dolor Amet
 
 title: Typography specimen covering every heading level and inline element
-context: Exercises the prose styles real decision records rely on, from h1 to h6 and each inline element Markdown or raw HTML can produce.
+context: Exercises the prose styles real decision records rely on, from `h1` to `h6` and each inline element [Markdown](https://commonmark.org/) or raw HTML can produce.
 ---
 
 # Heading level one
@@ -45,7 +45,7 @@ A line can end in two spaces
 to force a hard break, or in a backslash\
 for the same result.
 
-Bare URLs such as https://www.lullabot.com/ stay plain text unless linkify is enabled.
+Bare URLs such as https://www.lullabot.com/ are linked automatically, while a filename like README.md stays plain text.
 
 [reference]: https://www.lullabot.com/ 'Reference link title'
 

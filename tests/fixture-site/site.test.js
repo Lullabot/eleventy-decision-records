@@ -106,6 +106,40 @@ test('decision pages show their status and context', async () => {
   assert.ok(accepted.querySelector('.adr-status--accepted'));
 });
 
+test('context renders inline markdown', async () => {
+  const pages = await build();
+  const link = 'a[href="https://commonmark.org/"]';
+  const adr = parse(
+    byUrl(pages, '/adrs/20230801-typography-specimen/')[0].content,
+  );
+  const description = adr.querySelector('.page-description');
+  assert.equal(description.querySelector('code').text, 'h1');
+  assert.equal(description.querySelector(link).text, 'Markdown');
+
+  for (const url of [
+    '/adrs/',
+    '/topics/lorem/',
+    '/contributors/magna-aliqua/',
+  ]) {
+    const listing = parse(byUrl(pages, url)[0].content);
+    assert.ok(listing.querySelector(`.adr-context ${link}`), url);
+  }
+});
+
+test('bare URLs are linked, filenames are not', async () => {
+  const pages = await build();
+  const adr = parse(
+    byUrl(pages, '/adrs/20230801-typography-specimen/')[0].content,
+  );
+  const paragraph = adr
+    .querySelectorAll('.adr-content p')
+    .find((p) => p.text.includes('README.md'));
+  assert.deepEqual(
+    paragraph.querySelectorAll('a').map((a) => a.getAttribute('href')),
+    ['https://www.lullabot.com/'],
+  );
+});
+
 test('site icon links to the organization homepage', async () => {
   const logo = (pages) =>
     parse(byUrl(pages, '/')[0].content)

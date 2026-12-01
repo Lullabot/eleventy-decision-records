@@ -5,7 +5,7 @@ layout: page.njk
 <h1>{{ title }}</h1>
 
 {%- if context %}
-  <p class="page-description">{{ context }}</p>
+  <p class="page-description">{{ context | inlineMarkdown | safe }}</p>
 {%- endif %}
 
 <dl class="adr-detail-meta">

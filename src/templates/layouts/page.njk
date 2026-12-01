@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {%- set pageTitle = title or site.title %}
     {%- set pageDescription = description or (context | plainText) or site.description %}
-    {%- set canonicalUrl = page.url | htmlBaseUrl(site.url) %}
     <title>{{ pageTitle }} — {{ site.organization }}</title>
     <meta name="description" content="{{ pageDescription }}" />
-    <link rel="canonical" href="{{ canonicalUrl }}" />
+    {#- A permalink: false page still renders through this layout, with no URL. #}
+    {%- if page.url %}
+      {%- set canonicalUrl = page.url | htmlBaseUrl(site.url) %}
+      <link rel="canonical" href="{{ canonicalUrl }}" />
+    {%- endif %}
     <meta
       property="og:type"
       content="{{ 'article' if layout == 'adr.njk' else 'website' }}"
@@ -16,7 +19,9 @@
     <meta property="og:site_name" content="{{ site.title }}" />
     <meta property="og:title" content="{{ pageTitle }}" />
     <meta property="og:description" content="{{ pageDescription }}" />
-    <meta property="og:url" content="{{ canonicalUrl }}" />
+    {%- if canonicalUrl %}
+      <meta property="og:url" content="{{ canonicalUrl }}" />
+    {%- endif %}
     {%- if site.image %}
       <meta
         property="og:image"

@@ -12,6 +12,14 @@ test('project template replaces a theme page', async () => {
   assert.match(about[0].content, /id="own-about"/);
 });
 
+test('project stub with permalink: false removes a theme page', async () => {
+  const input = inputWith({
+    'about.md': '---\npermalink: false\n---\n',
+  });
+  const pages = await build({ input });
+  assert.equal(byUrl(pages, '/about/').length, 0);
+});
+
 test('project layout replaces a theme layout', async () => {
   const input = inputWith({
     '_includes/page.njk': '<body id="own-layout">{{ content | safe }}</body>',

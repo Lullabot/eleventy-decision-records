@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.3.0...eleventy-decision-records-1.4.0) (2026-12-01)
+
+
+### Features
+
+* add canonical and link preview metadata ([#136](https://github.com/Lullabot/eleventy-decision-records/issues/136)) ([aac44d1](https://github.com/Lullabot/eleventy-decision-records/commit/aac44d16d7ef83d48c1e8b51428c2a417533cbb1))
+
+
+### Bug Fixes
+
+* show ADR status and context, hide unconfigured practice areas, linkify URLs ([#135](https://github.com/Lullabot/eleventy-decision-records/issues/135)) ([63b5634](https://github.com/Lullabot/eleventy-decision-records/commit/63b56344b0eb1316e0067a57a94be9d40c803c51))
+
 ## [1.3.0](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.2.0...eleventy-decision-records-1.3.0) (2026-11-30)
 
 

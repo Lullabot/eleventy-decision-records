@@ -1,0 +1,14 @@
+{#
+
+Icon links in the <head> of every page. By default this points at the
+favicon.svg the theme draws from site.icon.
+
+To use your own favicon pack, put its files under <input>/assets/ (they
+are copied to the site root) and override this partial with a file of
+the same name in your includes directory, holding the <link> and <meta>
+tags your favicon generator gives you.
+
+- {{ site }} the site configuration
+
+#}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />

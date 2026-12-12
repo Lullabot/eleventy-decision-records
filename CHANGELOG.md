@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.4.0...eleventy-decision-records-1.4.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @material-symbols/svg-400 to ^0.50.0 ([#144](https://github.com/Lullabot/eleventy-decision-records/issues/144)) ([71669ea](https://github.com/Lullabot/eleventy-decision-records/commit/71669ea27e21dfeafddaf682603e12b3e1107bef))
+
 ## [1.4.0](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.3.0...eleventy-decision-records-1.4.0) (2026-12-01)
 
 

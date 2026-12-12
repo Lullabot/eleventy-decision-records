@@ -52,6 +52,8 @@ Everything the theme ships is registered as an Eleventy _virtual_ template, and 
 
 Feeds are assets too: for each entry in `feeds`, `templates/assets/feed-<type>.njk` is registered with the entry's `path` as its permalink, and absolute URLs from `site.url`. A project's own `feed-<type>.*` replaces it. Both feed templates are skipped by Prettier, which formats them as HTML and breaks the XML.
 
+The favicon has one extra rule: a `favicon.svg` in the project's `assets/` also replaces it, since that folder is copied to the site root and Eleventy would otherwise write both files to `/favicon.svg` without reporting a conflict. The `<link>` tags pointing at it come from the `head-icons.njk` partial, so a project with its own favicon pack overrides that partial too.
+
 The extension is ignored for all but layouts, so a project's `about.njk` replaces the theme's `about.md` instead of fighting it for the same output path. Partials and stylesheets are not virtual templates — they are overridden through the Nunjucks search path order described above.
 
 Content (`index.md`, `about.md`) lives at the package root rather than under `templates/` because it is prose a project is expected to replace, not structure.

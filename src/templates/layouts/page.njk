@@ -27,7 +27,7 @@
       name="twitter:card"
       content="{{ 'summary_large_image' if site.image else 'summary' }}"
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {% include "head-icons.njk" %}
     {%- for feed in feeds %}
       <link
         rel="alternate"

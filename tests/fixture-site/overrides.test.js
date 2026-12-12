@@ -75,3 +75,26 @@ test('project template replaces a feed', async () => {
   assert.equal(feed.length, 1);
   assert.match(feed[0].content, /id="own-feed"/);
 });
+
+test('a project favicon pack replaces the theme favicon', async () => {
+  const defaults = await build();
+  assert.equal(byUrl(defaults, '/favicon.svg').length, 1);
+  assert.match(
+    byUrl(defaults, '/')[0].content,
+    /rel="icon" href="\/favicon\.svg"/,
+  );
+
+  const input = inputWith({
+    'assets/favicon.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+    'assets/favicon.ico': '',
+    '_includes/head-icons.njk':
+      '<link rel="icon" href="/favicon.ico" sizes="32x32" />\n' +
+      '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n' +
+      '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
+  });
+  const pages = await build({ input });
+  assert.equal(byUrl(pages, '/favicon.svg').length, 0);
+  const home = byUrl(pages, '/')[0].content;
+  assert.match(home, /rel="icon" href="\/favicon\.ico" sizes="32x32"/);
+  assert.match(home, /<link rel="apple-touch-icon"/);
+});

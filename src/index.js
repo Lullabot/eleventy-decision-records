@@ -222,7 +222,13 @@ export default function (eleventyConfig, options = {}) {
     }
   }
 
+  // A project favicon pack is copied to the site root with the rest of its
+  // assets. Eleventy would also write the theme's generated favicon.svg to
+  // the same path without complaint, so which one survives is a race.
+  const ownFavicon = existsSync(join(projectAssets, 'favicon.svg'));
+
   for (const name of ASSETS) {
+    if (name === 'favicon.njk' && ownFavicon) continue;
     if (!hasOverride(inputDir, name)) {
       eleventyConfig.addTemplate(
         name,

@@ -122,7 +122,7 @@ Create a file with the same name in your project and the theme's version steps a
 | A layout (`page.njk`, `adr.njk`)                                                         | The same filename in your includes directory   |
 | A page (`decisions`, `topics`, `topic`, `practice-areas`, `contributors`, `contributor`) | The same base name in your input directory     |
 | The homepage or about page                                                               | `index.*` or `about.*` in your input directory |
-| A partial (`site-nav`, `footer`, `recent-decisions`)                                     | The same filename in your includes directory   |
+| A partial (`site-nav`, `footer`, `recent-decisions`, `head-icons`)                       | The same filename in your includes directory   |
 | Intro text on a listing page (see below)                                                 | The same filename in your includes directory   |
 | A stylesheet (`tokens.css`, `layout.css`, …)                                             | `styles/<name>.css` in your includes directory |
 
@@ -152,4 +152,5 @@ Overriding a stylesheet replaces the theme's file entirely rather than adding to
 - **Colors and design tokens** — override `styles/tokens.css`. The semantic aliases at the top (e.g. `--color-brand-primary`) are the quickest way to change the look.
 - **Fonts** — add font files under `<input>/assets/fonts/` and override `styles/fonts.css` with your `@font-face` declarations, then update `--font-family-base` in your `tokens.css` override.
 - **Images** — a file at the same path under `<input>/assets/` replaces the theme's copy, so `assets/images/horizontal.jpg` in your project wins over the theme's.
+- **Favicon** — by default the theme draws `/favicon.svg` from `site.icon`, dark on light (light on dark in dark mode), whatever colors the icon file has. To use your own favicon pack, put its files in `<input>/assets/`, which is copied to the site root, and override the `head-icons.njk` partial with the `<link>` and `<meta>` tags your favicon generator gives you. If the pack includes a `favicon.svg`, the theme stops generating its own. A pack in a subfolder works too: `<input>/assets/favicons/` is served from `/favicons/`, so point the tags there.
 - **Icons** — drop SVGs in `<input>/assets/icons/`; they are checked before the theme's icons and before Material Symbols. Use them in templates with `{% icon "icon-name" %}`. To look somewhere else entirely, pass `iconDirs` in the plugin options.

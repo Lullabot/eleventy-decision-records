@@ -222,7 +222,13 @@ export default function (eleventyConfig, options = {}) {
     }
   }
 
+  // Skip the theme's generated favicon.svg when the project has its own in
+  // assets/. Both are output to /favicon.svg, and Eleventy doesn't report the
+  // conflict, so without this check either one could overwrite the other.
+  const ownFavicon = existsSync(join(projectAssets, 'favicon.svg'));
+
   for (const name of ASSETS) {
+    if (name === 'favicon.njk' && ownFavicon) continue;
     if (!hasOverride(inputDir, name)) {
       eleventyConfig.addTemplate(
         name,

@@ -222,9 +222,9 @@ export default function (eleventyConfig, options = {}) {
     }
   }
 
-  // A project favicon pack is copied to the site root with the rest of its
-  // assets. Eleventy would also write the theme's generated favicon.svg to
-  // the same path without complaint, so which one survives is a race.
+  // Skip the theme's generated favicon.svg when the project has its own in
+  // assets/. Both are output to /favicon.svg, and Eleventy doesn't report the
+  // conflict, so without this check either one could overwrite the other.
   const ownFavicon = existsSync(join(projectAssets, 'favicon.svg'));
 
   for (const name of ASSETS) {

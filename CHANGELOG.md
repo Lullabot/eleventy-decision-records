@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.5.0...eleventy-decision-records-1.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @11ty/eleventy-plugin-rss to v4 ([#178](https://github.com/Lullabot/eleventy-decision-records/issues/178)) ([e887404](https://github.com/Lullabot/eleventy-decision-records/commit/e887404ae5bd3602fb85bebb31babf2cc46f197a))
+
 ## [1.5.0](https://github.com/Lullabot/eleventy-decision-records/compare/eleventy-decision-records-1.4.0...eleventy-decision-records-1.5.0) (2026-12-23)
 
 
